@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Expense Tracker </title>
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-wrapper">
+    <div class="expense-card">
+      <!-- Header -->
+      <div class="card-header">
+        <i class="fas fa-coins header-icon"></i>
+        <h1>Expense Tracker</h1>
+        <p class="tagline">Track, Manage, Save</p>
+      </div>
+
+      <!-- Input Section -->
+      <div class="input-section">
+        <div class="input-group-custom">
+          <label for="itemName">
+            <i class="fas fa-tag"></i> Item Name
+          </label>
+          <input type="text" id="itemName" placeholder="e.g., Groceries, Coffee, Movie" autocomplete="off">
+        </div>
+        <div class="input-group-custom">
+          <label for="itemAmount">
+            <i class="fas fa-rupee-sign"></i> Amount (₹)
+          </label>
+          <input type="number" id="itemAmount" placeholder="0.00" step="0.01" min="0">
+        </div>
+        <div class="button-group">
+          <button class="btn-primary" id="addBtn">
+            <i class="fas fa-plus-circle"></i> Add Expense
+          </button>
+          <button class="btn-danger" id="clearAllBtn">
+            <i class="fas fa-trash-alt"></i> Clear All
+          </button>
+        </div>
+      </div>
+
+      <!-- Total Section -->
+      <div class="total-section">
+        <div class="total-title">
+          <i class="fas fa-chart-line"></i>
+          <span>Total Spent</span>
+        </div>
+        <div class="total-amount" id="totalAmount">₹0.00</div>
+      </div>
+
+      <!-- List Header -->
+      <div class="list-header">
+        <span><i class="fas fa-list-ul"></i> Expense History</span>
+        <span class="expense-count" id="expenseCount">0 items</span>
+      </div>
+
+      <!-- Expense List -->
+      <div class="expense-list-container">
+        <div id="emptyState" class="empty-state">
+          <i class="fas fa-receipt"></i>
+          <p>No expenses yet</p>
+          <small>Add your first expense above ✨</small>
+        </div>
+        <div id="expenseList" class="expense-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <!-- JavaScript -->
+  <script src="app.js"></script>
+</body>
+</html>
+
